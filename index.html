@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Historia</title>
+    <!-- Fuentes estilo Netflix -->
+    <link href="https://fonts.googleapis.com/css2?family=Martel+Sans:wght@200;400;700;900&display=swap" rel="stylesheet">
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- 1. LANDING MISTERIOSA -->
+    <div id="mystery-landing" class="landing-container">
+        <div class="typing-container">
+            <h1 id="typing-text"></h1>
+        </div>
+        <button id="start-btn" class="hidden-btn">INICIAR EXPERIENCIA</button>
+    </div>
+
+    <!-- 2. INTRO NETFLIX (VIDEO) -->
+<div id="video-intro-container" class="video-hidden">
+    <video id="netflix-video" playsinline>
+        <!-- Asegúrate de que la ruta sea correcta -->
+        <source src="assets/video/intro.mp4" type="video/mp4">
+        Tu navegador no soporta videos HTML5.
+    </video>
+</div>
+
+    <!-- 3. PERFIL DE USUARIO (ESTILO TV NETFLIX) -->
+
+<div id="profile-gate" class="hidden">
+    <!-- Fondo Dinámico (Cambia según el perfil) -->
+    <div id="profile-bg" class="profile-background"></div>
+
+    <!-- AGREGAR ESTO: Botón para volver atrás -->
+    <div class="back-to-start" onclick="goBackToLanding()">
+        <i class="fas fa-arrow-left"></i> Go Back
+    </div>
+    <!-- FIN DEL BOTÓN -->
+    
+    <!-- Sombra lateral oscura... -->
+    
+    <!-- Sombra lateral oscura para que se vea perfectamente el menú -->
+    <div class="left-vignette"></div>
+
+    <div class="profile-interface-container">
+        <!-- Cabecera Logo y Título -->
+        <div class="profile-header">
+            <div class="net-logo-small"><img src="assets/img/Netflix.png"></div>
+            <h2 class="choose-title">Choose a Profile</h2>
+        </div>
+
+        <!-- Lista Vertical de Perfiles -->
+        <div class="profile-list">
+            
+            <!-- PERFIL 1 (Activo por defecto) -->
+            <div class="profile-item active" onclick="enterNetflixHome()" 
+                 data-bg="https://occ-0-2794-2219.1.nflxso.net/dnm/api/v6/E8vDc_W8CLv7-yMQu8KMEC7Rrr8/AAAABcqH-WkC5mD-dK4bC5.jpg?r=299">
+                <div class="avatar-box">
+                    <!-- Avatar Netflix Teal (Sonrisa) -->
+                    <img src="assets/img/foto-perfil.png" alt="Mi Amor">
+                </div>
+                <span class="profile-name">S + A</span>
+            </div>
+
+            <!-- Botón Añadir (+) -->
+            <div class="profile-item add-button">
+                <div class="avatar-box plus-box">
+                    <i class="fas fa-plus"></i>
+                </div>
+                <span class="profile-name">Add profile</span>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+    <!-- 4. INTERFAZ PRINCIPAL (HOME) -->
+    <div id="netflix-home" class="hidden">
+        <!-- Navegación -->
+        
+        <nav class="web-nav">
+            <!-- Izquierda: Logo y Menú -->
+            <div class="nav-left">
+                <!-- Usamos la imagen de tu logo de Netflix -->
+                <img src="assets/img/Netflix.png" alt="Netflix" class="logo-web">
+                <div class="nav-menu">
+                    <a href="#" class="active">Home</a>
+                    <a href="#">Movies</a>
+                    <a href="#">Coming soon</a>
+                   
+                </div>
+            </div>
+
+            <!-- Derecha: Lupa y Perfil -->
+            <div class="nav-right">
+                <a href="#" class="nav-icon"><i class="fas fa-search"></i></a>
+                <div class="nav-profile-container">
+                    <div class="nav-profile" onclick="toggleProfileMenu()">
+                        <img src="assets/img/foto-perfil.png" alt="Perfil">
+                        <i class="fas fa-caret-down"></i>
+                    </div>
+                    <!-- Dropdown: Cambiar Perfil (Cerrar Sesión) -->
+                    <div id="profile-dropdown" class="profile-dropdown">
+                        <button onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Sign out
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero (Película Destacada: Estilo Web) -->
+        <header class="net-hero">
+            <!-- Imagen de fondo a pantalla completa -->
+            <div class="hero-bg-image" style="background-image: url('assets/img/dps_bg.png');"></div>
+            
+            <!-- Sombras para que el texto se pueda leer bien -->
+            <div class="hero-vignette"></div>
+            <div class="hero-gradient-bottom"></div>
+
+            <div class="hero-content">
+                <!-- Título como imagen -->
+                <img src="assets/img/dps_logo.png" alt="Año 1" class="hero-title-img"> 
+                
+                <!-- Descripción -->
+                <p class="hero-desc">
+                    From that first nervous date to their first Christmas together. Two people, one destiny, and 365 days of adventures that changed their lives forever.
+                </p>
+
+                <!-- Botones rectangulares estilo Web -->
+                <div class="hero-buttons">
+                    <button class="btn-play" onclick="openVideoPlayer(1)">
+                        <i class="fas fa-play"></i> Play
+                    </button>
+                    <button class="btn-info" onclick="openMoreInfo()">
+                        <i class="fas fa-info-circle"></i> More info
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Clasificación de edad (Caja a la derecha) -->
+            <div class="hero-maturity">
+                <!-- Ícono de reiniciar (opcional decorativo) -->
+                <i class="fas fa-redo replay-icon"></i>
+                <span class="maturity-rating">Forever</span>
+            </div>
+        </header>
+
+        <!-- Filas de Contenido -->
+        <div class="net-rows-container">
+            <h3 class="row-title" id="title-continue" style="display: none;">Continue Watching</h3>
+                <div class="row-scroller" id="row-continue" style="display: none;">
+                    <!-- Se llena con JS -->
+                </div>
+            <h3 class="row-title">Movies per year</h3>
+            <div class="row-scroller" id="row-years">
+                <!-- Se llena con JS -->
+            </div>
+
+            <h3 class="row-title">Coming Soon</h3>
+            <div class="row-scroller" id="row-coming">
+                <!-- Se llena con JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. MODAL DE DETALLE ESTILO NETFLIX -->
+<div id="movie-modal" class="modal-hidden">
+    <div class="modal-content">
+        <!-- Botón circular de cerrar -->
+        <div class="close-modal" onclick="closeModal()"><i class="fas fa-times"></i></div>
+        
+        <!-- PARTE SUPERIOR: Imagen, Título y Botones -->
+        <div class="modal-hero-img">
+            <img id="modal-img" src="" alt="">
+            <div class="modal-shade"></div> <!-- Degradado negro hacia arriba -->
+            
+            <div class="modal-overlay-content">
+                <!-- NUEVO: Imagen del título (oculta por defecto) -->
+                <img id="modal-title-img" src="" alt="Título" class="modal-title-img hidden">
+                
+                <!-- Título en texto clásico -->
+                <h2 id="modal-title-overlay"></h2>
+                
+                <div class="modal-buttons">
+                    <button class="btn-play-modal" id="watch-btn">
+                        <i class="fas fa-play"></i> Play
+                    </button>
+                    <!-- Botoncitos redondos decorativos -->
+                    <button class="btn-circle"><i class="fas fa-plus"></i></button>
+                    <button class="btn-circle"><i class="far fa-thumbs-up"></i></button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PARTE INFERIOR: Textos a 2 columnas -->
+        <div class="modal-info-container">
+            
+            <!-- Columna Izquierda (Info principal) -->
+            <div class="modal-info-left">
+                <div class="meta-data">
+                    <span class="match-score" id="modal-match"></span>
+                    <span id="modal-year"></span>
+                    <span class="duration" id="modal-duration"></span>
+                    <span class="badge-hd">HD</span>
+                </div>
+                
+                <div class="maturity-row">
+                    <span class="age-rating" id="modal-age"></span>
+                    <span class="maturity-tags" id="modal-tags"></span>
+                </div>
+                
+                <p id="modal-desc" class="modal-desc-text"></p>
+            </div>
+            
+            <!-- Columna Derecha (Cast, Géneros) -->
+            <div class="modal-info-right">
+                <p><span class="info-label">Cast:</span> <span id="modal-cast"></span></p>
+                <p><span class="info-label">Genres:</span> <span id="modal-genres"></span></p>
+                <p><span class="info-label">This Movie Is:</span> <span id="modal-mood"></span></p>
+            </div>
+            
+        </div>
+    </div>
+</div>
+    <!-- Mensaje emergente estilo Netflix -->
+<div id="custom-toast" class="toast-hidden">
+    (Ey..we don't need another profile yet)
+</div>
+
+<!-- REPRODUCTOR DE VIDEO A PANTALLA COMPLETA -->
+    <div id="fullscreen-player" class="player-hidden">
+        <!-- Controles superiores (Botón volver) -->
+        <div class="top-controls">
+            <button class="back-player-btn" onclick="closeVideoPlayer()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+        </div>
+        
+        <!-- Video principal -->
+        <video id="main-movie-video" controls playsinline>
+            <!-- Pon aquí la ruta real de tu video de aniversario -->
+            <source src="assets/video/dps_movie.mp4" type="video/mp4">
+            Tu navegador no soporta videos HTML5.
+        </video>
+    </div>
+    <script src="script.js"></script>
+    <audio id="netflix-sound" src="https://www.myinstants.com/media/sounds/netflix-intro-sound.mp3"></audio>
+</body>
+</html>
